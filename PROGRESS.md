@@ -21,7 +21,7 @@ None for this release.
 
 ## Up next
 
-- Restore the expired Google authorization before recording search baselines. Remote CMS OAuth, daily automation and ad-network onboarding remain unconfigured.
+- Restore the expired Google authorization before recording search baselines. The AdSense account and approved payment profile are set up. Google verified the parent domain and accepted the site-review request; approval remains pending. Remote CMS OAuth and daily automation remain unconfigured.
 - Observe real search demand and free-tier availability. No revenue or traffic forecast is established.
 - Ads remain off until a publisher/site and placements are approved.
 
@@ -81,6 +81,14 @@ No paid plan was purchased. No Containers, database or paid bindings are configu
   tool free. No conversion uplift or revenue is established.
 
 ## 2026-11-07
+
+- Advertising preparation: created the owner-authorized AdSense publisher account after confirmation of the payment country and agreement. Google rejected the project subdomain at signup; the parent-domain registration was subsequently approved. The approved existing payments profile is associated; Google confirms it has the customer information. The parent domain was registered with owner approval; a non-serving verification tag was published in the landing repository. Google verified ownership and accepted the review request on 2026-11-08. Ads remain off. Existing measurement access requires owner reconnection before a search baseline can be recorded.
+<details><summary>Advertising readiness checks</summary>
+
+- Live browser checks confirmed the homepage, guide index, About/contact and privacy pages return 200 with correct canonicals and indexable metadata. The sitemap contains 14 public URLs. Advertising and analytics scripts remain absent; `ads.txt` returns 404; ads authorization remains pending approval and consent readiness.
+- Readiness gaps: the live Cloudflare-managed `robots.txt` omits the application's sitemap declaration and inspection/API exclusions. Keep private response noindex/no-store protection intact; investigate the managed robots configuration before review. Direct CLI HTTP requests received 403 while normal browser reads succeeded, so publisher-crawler access remains unverified. Before ads are enabled, update the privacy disclosure to match the actual provider and consent behavior, approve guide-only placements, and preserve ad-free private inspection output.
+
+</details>
 
 - Published the ten-guide content pilot and GitHub Sponsors link. Cloudflare rejected the initial upload because a module-level date check ran against its startup clock; moved date validation to the static build and verified the corrected live deployment. The editor remains local; ads, daily automation and remote CMS login are not configured.
 
