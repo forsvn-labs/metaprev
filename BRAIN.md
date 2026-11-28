@@ -56,3 +56,10 @@ Approved 2026-11-06: Cloudflare Free at `metaprev.forsvn.com`, Worker `metaprev-
 Executor is the connected API route; deployment uses the owner-authorized local
 Cloudflare CLI OAuth login. Credentials stay in its OS-backed storage. No paid
 upgrade or Containers. Code/build commands live in `site/README.md`.
+
+## Project records
+
+- [VISION.md](VISION.md): purpose, intended users and outcomes.
+- [PROGRESS.md](PROGRESS.md): current evidence, decision gates and next steps.
+- [ANATOMY.md](ANATOMY.md): implemented architecture, tech stack and working commands.
+- Supporting: [DESIGN.md](DESIGN.md), [README.md](README.md), and [CHANGELOG.md](CHANGELOG.md).
