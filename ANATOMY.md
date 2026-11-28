@@ -10,6 +10,54 @@ This public repository is the maintained source for `@forsvn/metaprev`.
 - **Hosting:** Cloudflare Workers for the public edge, with a separate Docker build for the private Bun runtime. The cache supports short-lived previews, not a permanent store. The local guide editor is Decap; the guide records are JSON. See [edge manifest](site/edge/package.json), [Dockerfile](Dockerfile), and [site README](site/README.md).
 - **Verification:** Bun test/lint/typecheck for the CLI; Bun tests, HTTP/browser acceptance, and Worker typecheck/build for the site. The commands below state the working directories.
 
+### Runtime and delivery evidence
+
+`Dockerfile` pins the alternate Bun container base to `oven/bun:1.4.3-debian`; the latest verified public path is Cloudflare Free Worker and static assets, not that container. The guide editor is local; remote CMS OAuth is unconfigured and ads remain off in [PROGRESS.md](PROGRESS.md).
+
+### Direct dependencies
+
+Declared specs come from the named manifests. Locked entries are checkout resolutions, not reports of installed or deployed versions. A range, optional package, or local fixture is not a production claim.
+
+**[`app/package.json`](app/package.json)**
+
+Runtime constraints: `bun >=1.0.0`.
+Lock evidence: [`app/bun.lock`](app/bun.lock).
+
+| Package | Declared | Locked | Scope | Role |
+| --- | --- | --- | --- | --- |
+| `image-size` | `^2` | `2.0.2` | Runtime | Image dimensions |
+| `@oxlint/plugins` | `1.81.0` | `1.81.0` | Development | Lint plugin API |
+| `@types/bun` | `latest` | `1.3.13` | Development | TypeScript declaration support |
+| `oxlint` | `1.81.0` | `1.81.0` | Development | Linting |
+| `typescript` | `^5` | `5.9.3` | Host / peer | Type checking and compilation |
+
+**[`site/edge/package.json`](site/edge/package.json)**
+
+Lock evidence: [`site/edge/bun.lock`](site/edge/bun.lock).
+
+| Package | Declared | Locked | Scope | Role |
+| --- | --- | --- | --- | --- |
+| `@cloudflare/vite-plugin` | `beta` | `2.0.0-beta.v.4` | Development | Cloudflare edge build integration |
+| `cf` | `1.0.0-beta.21` | `1.0.0-beta.21` | Development | Cloudflare build CLI |
+| `typescript` | `^7.0.2` | `7.0.2` | Development | Type checking and compilation |
+| `vite` | `^8.3.0` | `8.3.5` | Development | Web build and dev server |
+
+**[`site/package.json`](site/package.json)**
+
+Lock evidence: [`site/bun.lock`](site/bun.lock).
+
+| Package | Declared | Locked | Scope | Role |
+| --- | --- | --- | --- | --- |
+| `image-size` | `^2.0.2` | `2.0.4` | Runtime | Image dimensions |
+| `ipaddr.js` | `^2.2.0` | `2.5.0` | Runtime | IP parsing and address classification |
+| `zod` | `^4.1.12` | `4.6.7` | Runtime | Schema validation |
+| `@types/bun` | `latest` | `1.4.4` | Development | TypeScript declaration support |
+| `decap-cms` | `3.17.3` | `3.17.3` | Development | Local guide editor |
+| `decap-server` | `3.11.6` | `3.11.6` | Development | Local editor file API |
+| `playwright` | `^1.63.0` | `1.64.1` | Development | Browser verification |
+| `sharp` | `^0.35.4` | `0.35.5` | Development | Image generation and processing |
+| `typescript` | `^5.9.3` | `5.9.3` | Development | Type checking and compilation |
+
 ## At a glance
 
 ```text
