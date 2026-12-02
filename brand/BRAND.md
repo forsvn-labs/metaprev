@@ -20,4 +20,4 @@ invent a successful inspection. Empty-state data is labeled as an example.
 
 [../VISION.md](../VISION.md) owns product scope. This file describes the
 implemented identity and does not authorize publication, advertising, or a
-separate brand vault. [../STATUS.md](../STATUS.md) owns verification and release state.
+separate brand vault. [../PROGRESS.md](../PROGRESS.md) owns release state.

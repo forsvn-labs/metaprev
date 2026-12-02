@@ -3,9 +3,9 @@
 Inspect Open Graph metadata before sharing a page. Use the local CLI or [the free web app](https://metaprev.forsvn.com).
 
 - [VISION.md](VISION.md): intended users, outcomes, and scope.
-- [BRAIN.md](BRAIN.md): external knowledge key and authorized Drive access.
-- [ANATOMY.md](ANATOMY.md): architecture and repository map.
-- [PROGRESS.md](PROGRESS.md): dated state, blockers, and next steps.
+- [USAGE.md](USAGE.md): what the CLI and website do, and how to use them.
+- [PROGRESS.md](PROGRESS.md): shipping, next, and shipped work.
+- [ANATOMY.md](ANATOMY.md): architecture, repository map, and external sources.
 
 ## Run from source
 

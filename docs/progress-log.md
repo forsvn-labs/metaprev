@@ -131,7 +131,7 @@ artwork as PNG, and verified the real pages. Advertising and tracking scripts ar
   The homepage has two explained numeric warnings: an explicitly illustrated
   crop calculation and port 3000 in a CLI example. Neither is a customer or
   performance claim. Dated evidence and receipts belong in the existing
-  personal Drive project resolved through [BRAIN.md](../BRAIN.md).
+  personal Drive project listed in [ANATOMY.md](../ANATOMY.md#sources).
 
 #### Release and next steps
 
