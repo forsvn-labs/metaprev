@@ -19,7 +19,7 @@ works against `localhost` on any framework and port, or a deployed page.
 - `--json`: machine-readable output; implies `--no-open`.
 - `-o <file>`: write the workspace to a path. `--no-open`: do not open a browser.
 - `-k, --insecure`: skip TLS checks. Automatic for `*.localhost`, `*.test`, and `127.0.0.1`.
-- `metaprev issues <url>`: only the issue list. `metaprev facts <url>`: only the parsed facts; always exits `0`.
+- `metaprev issues <url>`: only the issue list. `metaprev facts <url>`: only the parsed facts; exits `0` after a successful fetch and parse, whatever the findings.
 
 ### Findings
 

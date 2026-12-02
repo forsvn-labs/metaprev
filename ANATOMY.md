@@ -6,10 +6,11 @@ This repository is public. `app/` is a subtree, not a separate repository.
 
 ## Stack
 
-- CLI: TypeScript on Bun, with a Node shim (`app/bin/metaprev.mjs`). One runtime dependency, `image-size`. Users need Bun on PATH.
-- Web: server-rendered HTML from `site/server.ts` (Bun) for local runs; Zod and `ipaddr.js` guard input and addresses.
-- Hosting: Cloudflare Workers Free and static assets (`site/edge/`, `cf` CLI). No Containers, database, or paid bindings. The root `Dockerfile` is for local or container users only.
-- Content: guide records in `site/data/guides.json`, edited in a local Decap CMS.
+- CLI: TypeScript 5 on Bun 1, with a Node shim (`app/bin/metaprev.mjs`). One runtime dependency, `image-size` 2. Users need Bun on PATH.
+- Web: server-rendered HTML from `site/server.ts` on Bun 1.4.3+; Zod 4 and `ipaddr.js` 2 guard input and addresses.
+- Hosting: Cloudflare Workers Free and static assets, built with Vite 8, TypeScript 7, and the `cf` 1.0 beta CLI in `site/edge/`. No Containers, database, or paid bindings.
+- Container: the root `Dockerfile` pins `oven/bun:1.4.3-debian` for local or container users only. It is not deployed.
+- Content: guide records in `site/data/guides.json`, edited in a local Decap CMS 3. Browser checks use Playwright 1.
 
 ## Map
 
@@ -23,10 +24,24 @@ This repository is public. `app/` is a subtree, not a separate repository.
 
 ## How it connects
 
-1. The CLI and website share one parser and validator from `app/src/`.
-2. The website checks the URL and DNS, reads the HTML head, then fetches and decodes the image.
-3. The Worker keeps images under opaque IDs in the edge cache for up to five minutes. Reports and URLs are not stored.
-4. `site/scripts/static.ts` exports the public pages that the Worker serves.
+```mermaid
+flowchart LR
+  User["Developer or agent"] --> CLI["CLI<br>app/bin/metaprev.ts"]
+  CLI --> CFetch["Fetch<br>app/src/fetch.ts"]
+  CFetch --> Page[("Target page and og:image")]
+  CLI --> Rules["Parse, inputs, validate<br>app/src/"]
+  CLI --> Report["Local HTML workspace and repairs<br>app/src/render.ts, repair.ts"]
+  Visitor["Web visitor"] --> Static["Static pages and guides<br>site/scripts/static.ts"]
+  Visitor --> Worker["Cloudflare Worker<br>site/edge/src/index.ts"]
+  Worker --> Policy["URL and DNS policy<br>site/lib/url-policy.ts"]
+  Policy --> WFetch["Bounded fetch<br>site/edge/src/free-fetch.ts"]
+  WFetch --> Page
+  Worker --> Core["Adapter<br>site/lib/inspect-core.ts"]
+  Core --> Rules
+  Worker --> Cache[("Edge cache<br>images, 5 min")]
+```
+
+The Worker stores no reports or submitted URLs. Image IDs are opaque and can expire early.
 
 ## Run
 
@@ -40,9 +55,9 @@ This repository is public. `app/` is a subtree, not a separate repository.
 
 ## Sources
 
-- Google Drive project `forsvn/metaprev`: platform references, source images, compatibility research, review captures. Open `OPEN THIS.md` first. Access: Hung's personal account; resolve with `python3 drive_projects.py forsvn/metaprev` in the private tools repository.
+- Google Drive project `forsvn/metaprev`: platform references, source images, compatibility research, review captures. Open `OPEN THIS.md` first. Access: the owner's authorized account; resolve with `python3 drive_projects.py forsvn/metaprev` in the private tools repository.
 - Cloudflare: Worker `metaprev-free` on Workers Free, domain `metaprev.forsvn.com`. Access: the FORSVN account through Executor, or the owner's local Cloudflare CLI OAuth login. No paid upgrade is approved.
-- AdSense publisher account for the parent domain. Access: Hung's Google account. Ads are off.
+- AdSense publisher account for the parent domain. Access: the owner's authorized account. Ads are off.
 - npm: [@forsvn/metaprev](https://www.npmjs.com/package/@forsvn/metaprev).
 - [docs/progress-log.md](docs/progress-log.md): dated verification history.
 
