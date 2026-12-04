@@ -55,7 +55,7 @@ The Worker stores no reports or submitted URLs. Image IDs are opaque and can exp
 
 ## Sources
 
-- Google Drive project `forsvn/metaprev`: platform references, source images, compatibility research, review captures. Open `OPEN THIS.md` first. Access: the owner's authorized account; resolve with `python3 drive_projects.py forsvn/metaprev` in the private tools repository.
+- Google Drive project `forsvn/metaprev`: empty since the 2026-12-02 cleanup; the key stays for new originals. Access: the owner's authorized account; resolve with `python3 drive_projects.py forsvn/metaprev` in the private tools repository.
 - Cloudflare: Worker `metaprev-free` on Workers Free, domain `metaprev.forsvn.com`. Access: the FORSVN account through Executor, or the owner's local Cloudflare CLI OAuth login. No paid upgrade is approved.
 - AdSense publisher account for the parent domain. Access: the owner's authorized account. Ads are off.
 - Designs: Doop canvas "Metaprev" (Executor app `doop-design`). Rules in [DESIGN.md](DESIGN.md) and [TASTE.md](TASTE.md).
