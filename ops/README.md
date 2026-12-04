@@ -4,7 +4,7 @@ Per-product business operations + marketing home for **metaprev** (CLI to previe
 
 | Path | What |
 |---|---|
-| [`brand/`](brand/) | Brand vault — **stub** (`BRAND.md` only). No identity defined yet; defaults to FORSVN house tokens until built out. |
+| [`../DESIGN.md`](../DESIGN.md), [`../TASTE.md`](../TASTE.md) | Design records. Designs live on the Doop canvas "Metaprev". |
 
 ## Wiring
 

@@ -10,7 +10,7 @@
   "surfaces": [
     { "type": "cli", "dir": "../app/", "sourceRepo": "hungv47/ipse", "repo": "forsvn-labs/metaprev", "url": "https://github.com/forsvn-labs/metaprev", "marketing": false }
   ],
-  "brand": { "path": "brand/", "status": "stub", "inherits": "forsvn-house" },
+  "brand": { "path": "DESIGN.md", "status": "v1", "inherits": "forsvn-house" },
   "parent": "forsvn-house",
   "notes": "No dedicated marketing surface yet. Decide on brand vault + landing page once weekly npm downloads justify it."
 }

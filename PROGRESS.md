@@ -21,6 +21,7 @@ Next action: Observe live reliability and free-tier availability.
 
 ## Shipped
 
+- 2026-12-04: Design home: DESIGN.md holds the site tokens, TASTE.md the judgment, and the Doop canvas "Metaprev" the mark, palette, type and link preview.
 - 2026-11-11: The web inspector explains why it cannot inspect its own host. [PR #17](https://github.com/forsvn-labs/metaprev/pull/17)
 - 2026-11-11: Busy-service retry guidance, recovery from image-cache failures, and Sponsors links on all guides. [PR #16](https://github.com/forsvn-labs/metaprev/pull/16)
 - 2026-11-11: Bounded parsing of malformed pages and cancelled-request recovery. [PR #15](https://github.com/forsvn-labs/metaprev/pull/15)
