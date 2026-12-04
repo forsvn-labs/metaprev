@@ -24,7 +24,7 @@ typography:
     fontFamily: Archivo
     fontSize: 1.25rem
     fontWeight: 760
-    letterSpacing: 0.005em
+    letterSpacing: 0.1px
     fontVariation: "'wdth' 125"
   article-title:
     fontFamily: Archivo
@@ -36,12 +36,11 @@ typography:
     fontSize: 1rem
   mono:
     fontFamily: Geist Mono
-    fontSize: 0.875em
+    fontSize: 0.875rem
 rounded:
-  r-control: 6px
-  r-panel: 10px
+  control: 6px
+  panel: 10px
 spacing:
-  gutter: clamp(20px, 5vw, 64px)
   max: 1200px
 motion:
   ease:
@@ -53,10 +52,13 @@ motion:
 Designs: Doop canvas "Metaprev" (Executor app `doop-design`), pages Brand and
 Marketing. Judgment: [TASTE.md](TASTE.md).
 
-Each token is the CSS custom property `--<token-name>` in
-[site/public/styles.css](site/public/styles.css) (`colors.mark` is `--mark`,
-`rounded.r-panel` is `--r-panel`). Typography maps to `--font-ui` (Archivo) and
-`--font-mono` (Geist Mono). The Doop canvas uses the same names.
+Token names in Doop: `colors.x` is `--color-x`, `rounded.x` is
+`--rounded-x`, `spacing.x` is `--spacing-x`, and `typography.x` gives
+`--font-x`, `--text-x`, `--font-weight-x` and `--tracking-x`. In
+[site/public/styles.css](site/public/styles.css) the names have no prefix
+(`colors.mark` is `--mark`, `rounded.panel` is `--r-panel`), Archivo is
+`--font-ui`, the wordmark tracking is `0.005em` (0.1 px at 1.25 rem), and
+mono text is `0.875em` of its parent (0.875 rem in body text).
 
 ## Overview
 
@@ -77,6 +79,12 @@ proof to check before publication.
 Archivo (variable width and weight) for UI and display; Geist Mono for URLs,
 sizes and code. Both are self-hosted subsets under SIL OFL 1.1:
 [site/public/fonts/OFL.txt](site/public/fonts/OFL.txt).
+
+## Layout
+
+Content is at most `--spacing-max` (1200 px) wide. The side gutter is
+`clamp(20px, 5vw, 64px)` (`--gutter` in code); a token cannot hold `clamp()`,
+so it is not in the front matter.
 
 ## Motion
 
