@@ -1,13 +1,19 @@
+# syntax=docker/dockerfile:1
+
 FROM oven/bun:1.4.3-debian
 WORKDIR /app/site
+
 COPY site/package.json site/bun.lock ./
-RUN bun install --frozen-lockfile --production
-COPY site/server.ts ./server.ts
-COPY site/lib ./lib
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile --production
+
+COPY site/public ./public
 COPY site/data ./data
 COPY site/views ./views
-COPY site/public ./public
+COPY site/lib ./lib
 COPY app/src /app/app/src
+COPY site/server.ts ./server.ts
+
 ENV HOST=0.0.0.0 PORT=4323 SITE_URL=https://metaprev.forsvn.com PUBLIC_INDEXING=off METAPREV_PRIVATE_EDGE=on
 USER bun
 EXPOSE 4323
