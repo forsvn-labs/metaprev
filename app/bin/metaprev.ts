@@ -25,7 +25,7 @@ type Opts = {
   insecure: boolean
 }
 
-const VERSION = '0.6.0'
+const VERSION = '0.7.0'
 const ISSUE_TAGS: Record<IssueLevel, string> = {
   error: 'ERR',
   warn: 'WRN',

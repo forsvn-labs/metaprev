@@ -6,7 +6,7 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-const VERSION = "0.6.0";
+const VERSION = "0.7.0";
 const HELP = `metaprev v${VERSION} — preview your OpenGraph cards locally
 
 Usage:
