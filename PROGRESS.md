@@ -9,6 +9,7 @@ Next action: Observe live reliability and free-tier availability.
 
 ## Next
 
+- Publish 0.7.0 to npm: in `app/` at tag `v0.7.0`, run `npm publish` (needs Hung's 2FA code), then create the GitHub release. npm is at 0.6.0.
 - Record search demand, indexing, and AI-citation baselines after access returns.
 - Before ads: fix the Cloudflare-managed `robots.txt` (no sitemap, no inspection/API exclusions), verify publisher-crawler access, update the privacy disclosure, and approve guide-only placements. Keep inspection output ad-free.
 
@@ -20,7 +21,7 @@ Next action: Observe live reliability and free-tier availability.
 
 ## Shipped
 
-- 2026-12-07: `@forsvn/metaprev` 0.7.0 on npm: messaging simulations, preview comparisons, faster inspection, and the image-size security fix. [v0.7.0](https://github.com/forsvn-labs/metaprev/releases/tag/v0.7.0)
+- 2026-09-19: `@forsvn/metaprev` 0.6.0 on npm. [v0.6.0](https://github.com/forsvn-labs/metaprev/releases/tag/v0.6.0)
 - 2026-12-04: Design home: DESIGN.md holds the site tokens, TASTE.md the judgment, and the Doop canvas "Metaprev" the mark, palette, type and link preview.
 - 2026-11-11: The web inspector explains why it cannot inspect its own host. [PR #17](https://github.com/forsvn-labs/metaprev/pull/17)
 - 2026-11-11: Busy-service retry guidance, recovery from image-cache failures, and Sponsors links on all guides. [PR #16](https://github.com/forsvn-labs/metaprev/pull/16)
