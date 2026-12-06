@@ -47,7 +47,7 @@
     "access": "public"
   },
   "dependencies": {
-    "image-size": "^2"
+    "image-size": "^2.3.0"
   },
   "devDependencies": {
     "@oxlint/plugins": "1.81.0",

@@ -12,6 +12,9 @@
 - The `.mjs` shim runs the TypeScript entry in-process under Bun. On Node, `--help` and `--version` print without spawning Bun; other commands still do.
 - Preview HTML emits each distinct raster data URI once in CSS and points card, cover, and fit mocks at those classes.
 
+### Security
+- `image-size` is now `^2.3.0` (was `^2`, locked at 2.0.2). This fixes two high advisories: infinite loops in the JXL/HEIF ([GHSA-5p2g-fcmc-qvqq](https://github.com/advisories/GHSA-5p2g-fcmc-qvqq)) and ICNS ([GHSA-w3rx-r6r6-pgpr](https://github.com/advisories/GHSA-w3rx-r6r6-pgpr)) parsers could stall an image probe.
+
 ### Tests
 - Added a 2 MB-body-after-head fixture that asserts parse still works and the HTML stream cancels, including `</HEAD>` and a close tag split across chunks.
 - Added a 2 MB PNG facts-path probe that returns 1200×630 and declared size after reading far less than `Content-Length`, a missing-`Content-Length` path that discard-counts the rest, plus a preview path that still embeds.
