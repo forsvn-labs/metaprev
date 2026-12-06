@@ -388,17 +388,17 @@ describe('fetch hardening', () => {
 })
 
 describe('CLI startup', () => {
-  test('prints 0.6.0 from bun ts, bun mjs, and node mjs', async () => {
+  test('prints 0.7.0 from bun ts, bun mjs, and node mjs', async () => {
     const bunTs = await runCli('--version')
     const bunHelp = await runCli('--help')
     const bunMjs = await runProc([process.execPath, 'bin/metaprev.mjs', '--version'])
     const bunMjsHelp = await runProc([process.execPath, 'bin/metaprev.mjs', '--help'])
     const nodeVer = await runProc(['node', 'bin/metaprev.mjs', '--version'])
     const nodeHelp = await runProc(['node', 'bin/metaprev.mjs', '--help'])
-    expect(bunTs.stdout.trim()).toBe('0.6.0')
-    expect(bunMjs.stdout.trim()).toBe('0.6.0')
-    expect(nodeVer.stdout.trim()).toBe('0.6.0')
-    expect(bunHelp.stdout).toContain('metaprev v0.6.0')
+    expect(bunTs.stdout.trim()).toBe('0.7.0')
+    expect(bunMjs.stdout.trim()).toBe('0.7.0')
+    expect(nodeVer.stdout.trim()).toBe('0.7.0')
+    expect(bunHelp.stdout).toContain('metaprev v0.7.0')
     expect(bunMjsHelp.stdout).toBe(bunHelp.stdout)
     expect(nodeHelp.stdout).toBe(bunHelp.stdout)
     expect(bunTs.exitCode).toBe(0)

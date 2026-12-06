@@ -1,5 +1,13 @@
 # metaprev changelog
 
+## 2026-12-07 — 0.7.0
+
+- Messaging simulations (Messenger, iMessage, Telegram, WhatsApp, Slack) and native preview comparisons in the CLI.
+- Faster inspection: the page fetch stops at `</head>`, and image probes stop once dimensions decode.
+- Security: `image-size` 2.3.0 fixes two high advisories that could stall an image probe.
+- Source tag: [`v0.7.0`](https://github.com/forsvn-labs/metaprev/releases/tag/v0.7.0). Published as
+  [`@forsvn/metaprev` version `0.7.0`](https://www.npmjs.com/package/@forsvn/metaprev/v/0.7.0). Details: [app/CHANGELOG.md](app/CHANGELOG.md).
+
 ## 2026-11-11 — Clear self-host inspection limit
 
 - The free web inspector explains its own-host limitation and suggests the CLI or another URL.

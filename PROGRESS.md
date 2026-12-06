@@ -11,7 +11,6 @@ Next action: Observe live reliability and free-tier availability.
 
 - Record search demand, indexing, and AI-citation baselines after access returns.
 - Before ads: fix the Cloudflare-managed `robots.txt` (no sitemap, no inspection/API exclusions), verify publisher-crawler access, update the privacy disclosure, and approve guide-only placements. Keep inspection output ad-free.
-- Release the unreleased CLI changes in [app/CHANGELOG.md](app/CHANGELOG.md); npm is at 0.6.0.
 
 ## Backlog
 
@@ -21,6 +20,7 @@ Next action: Observe live reliability and free-tier availability.
 
 ## Shipped
 
+- 2026-12-07: `@forsvn/metaprev` 0.7.0 on npm: messaging simulations, preview comparisons, faster inspection, and the image-size security fix. [v0.7.0](https://github.com/forsvn-labs/metaprev/releases/tag/v0.7.0)
 - 2026-12-04: Design home: DESIGN.md holds the site tokens, TASTE.md the judgment, and the Doop canvas "Metaprev" the mark, palette, type and link preview.
 - 2026-11-11: The web inspector explains why it cannot inspect its own host. [PR #17](https://github.com/forsvn-labs/metaprev/pull/17)
 - 2026-11-11: Busy-service retry guidance, recovery from image-cache failures, and Sponsors links on all guides. [PR #16](https://github.com/forsvn-labs/metaprev/pull/16)
@@ -30,4 +30,3 @@ Next action: Observe live reliability and free-tier availability.
 - 2026-11-07: Public web inspector live on Cloudflare Free. [metaprev.forsvn.com](https://metaprev.forsvn.com)
 - 2026-10-26: Messaging previews in the report. [PR #9](https://github.com/forsvn-labs/metaprev/pull/9)
 - 2026-10-24: Website source. [PR #7](https://github.com/forsvn-labs/metaprev/pull/7)
-- 2026-09-19: `@forsvn/metaprev` 0.6.0 on npm. [v0.6.0](https://github.com/forsvn-labs/metaprev/releases/tag/v0.6.0)

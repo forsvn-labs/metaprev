@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 — 2026-12-07
+
+Published as [`@forsvn/metaprev@0.7.0`](https://www.npmjs.com/package/@forsvn/metaprev/v/0.7.0) from [`v0.7.0`](https://github.com/forsvn-labs/metaprev/releases/tag/v0.7.0).
 
 ### Added
 - Source-labeled Messenger, iMessage, Telegram, WhatsApp and Slack simulations with an explicitly unverified X Chat state. The CLI and website share adapters and rendering without messaging credentials or API calls.
