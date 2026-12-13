@@ -154,12 +154,13 @@ share the link."
 
 | Date | Decision | Why | Source |
 | --- | --- | --- | --- |
+| 2026-12-13 | Show observed evidence. Do not promise an exact rendering. | Platform cards are simulations. | Owner · [Vision](VISION.md#what-we-choose) |
+| 2026-12-13 | Keep the [surface map](#surface-map) for future work. | It identifies the code and artwork for each surface. | Owner · [Design references](BINARY.md#design-references) |
+| 2026-12-13 | Keep the fallback font for Archivo in Doop. | The Free plan's font library is full. | Owner · [Typography](#typography) |
+| 2026-12-13 | Allow ads only on guides after AdSense approval. | Keep inspection reports free of ads. | Owner · [Before ads](PROGRESS.md#before-ads) |
 | 2026-10-24 | Website identity: share card as a print proof | The product reads as an inspection instrument | [Original brand guide](https://github.com/forsvn-labs/metaprev/blob/f680f2a/brand/BRAND.md) |
 | 2026-10-24 | Self-hosted Archivo and Geist Mono subsets | Inherited from the FORSVN design system | [Website source](https://github.com/forsvn-labs/metaprev/commit/f680f2a) |
 
 ### Open questions
 
-- Should the [current surface map](#surface-map) also govern future uses?
-- Ads on guide pages only, after approval: which placements fit the proof look?
-- The Doop canvas renders Archivo as a fallback face, and the Doop font library
-  is full on the Free plan. Upgrade, or accept the fallback in Doop?
+- Which positions on guide pages fit the print proof design?

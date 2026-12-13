@@ -28,14 +28,14 @@ share metadata before sharing a page.
 
 ## What we choose
 
-We choose evidence-led fixes over invented metadata or promises of exact
-third-party rendering.
+We base fixes on what we observe on the page and in the image. We do not
+invent metadata or promise an exact match to a platform's final card.
 
 - Keep stable issue codes and exit behavior suitable for CI.
 - Treat page-controlled input as untrusted.
 - The website rejects private networks and credentials. It does not execute page scripts or promise a platform's final rendering.
 - The landing page and field-specific guides explain the tool in server-rendered HTML. Search and answer engines receive the same visible facts and source links.
-- The first website release has no advertising or tracking scripts. Advertising is a later revenue option after the public tool and hosting are established.
+- The first website release has no advertising or tracking scripts. Once the public tool and hosting are established, we allow ads only on guides and only after AdSense approval.
 
 ### Never
 

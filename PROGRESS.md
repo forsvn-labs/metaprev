@@ -3,6 +3,7 @@
 ## 2026-12-13
 
 **Shipped:** Nothing shipped today. The project records now include a playbook and a map of the production artwork.
+The owner approved the [vision](VISION.md#what-we-choose) and the [decisions](DESIGN.md#decisions) on the surface map, the Doop font fallback, and ads on guides only after AdSense approval.
 
 **For people:** You can use the public inspector or install the CLI from npm.
 For messaging previews in the CLI, use the 0.7.0 source. npm still serves 0.6.0.
@@ -19,7 +20,7 @@ Google verified the parent domain. AdSense review is pending. Ads stay off.
 
 The site operator must add the sitemap and inspection and API exclusions to
 the managed `robots.txt`. Check publisher crawler access and update the
-privacy disclosure. Ask the owner to approve [guide placements](DESIGN.md#open-questions).
+privacy disclosure. Choose [positions on guide pages](DESIGN.md#open-questions) that fit the print proof design.
 Keep inspection reports free of ads.
 
 ### Backlog
