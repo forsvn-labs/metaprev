@@ -1,11 +1,13 @@
 # Project context
 
-Core Horsemen records: [VISION.md](VISION.md), [USAGE.md](USAGE.md), [PROGRESS.md](PROGRESS.md), [ANATOMY.md](ANATOMY.md).
+<!-- horsemen:start -->
+Read the newest day in [PROGRESS.md](PROGRESS.md) first. Check the relevant
+[tasks](FEATURES.md), [system map](ANATOMY.md), [originals](BINARY.md),
+[design rules](DESIGN.md), and [vision](VISION.md).
 
-Supporting project docs: [DESIGN.md](DESIGN.md), [README.md](README.md), [CHANGELOG.md](CHANGELOG.md).
-
-Before project work, read the top of PROGRESS. Read the other records when
-the task needs them. Use the `horsemen` skill to update them.
+Use the `horsemen` skill to update changed facts. Add proof to the day's
+entry. From the workspace root, run `horsemen check metaprev`.
+<!-- horsemen:end -->
 
 [README.md](README.md) is the short setup entry. [CHANGELOG.md](CHANGELOG.md)
 records factual delivery history. Keep lifecycle updates in PROGRESS.
