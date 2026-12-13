@@ -9,8 +9,7 @@ Broken share cards are invisible until a link is live.
 ## The future we want
 
 metaprev inspects the actual page and image, explains observed compatibility
-risks, and creates a
-local repair workspace.
+risks, and creates a local repair workspace.
 
 The outcome that matters most: evidence-led fixes and consistent findings
 across CLI, JSON, HTML, and a public web inspector. The CLI keeps local

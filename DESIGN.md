@@ -49,8 +49,8 @@ motion:
 
 # Metaprev design
 
-Designs: Doop canvas "Metaprev" (Executor app `doop-design`), pages Brand and
-Marketing. Judgment: [TASTE.md](TASTE.md).
+See the [production artwork](BINARY.md#production-artwork) and
+[taste and rationale](#taste-and-rationale).
 
 Token names in Doop: `colors.x` is `--color-x`, `rounded.x` is
 `--rounded-x`, `spacing.x` is `--spacing-x`, and `typography.x` gives
@@ -68,7 +68,7 @@ proof to check before publication.
 
 ## Colors
 
-- Light paper neutrals and dark text carry the page.
+- Use dark ink on light paper. Keep status labels readable without color.
 - Registration magenta `--mark` marks only the markup layer: crop marks,
   slugs, focus, selection, progress and the selected platform.
 - Platform previews keep their own card look; they are reproduced from the CLI
@@ -76,15 +76,19 @@ proof to check before publication.
 
 ## Typography
 
-Archivo (variable width and weight) for UI and display; Geist Mono for URLs,
-sizes and code. Both are self-hosted subsets under SIL OFL 1.1:
-[site/public/fonts/OFL.txt](site/public/fonts/OFL.txt).
+- Use variable Archivo for controls and titles. Fall back to Helvetica Neue, Arial, then the system sans serif.
+- Use Geist Mono for URLs, sizes, and code. Fall back to the system monospace, Menlo, or Courier New.
+- Serve both subsets locally under the [SIL Open Font License 1.1](site/public/fonts/OFL.txt).
 
 ## Layout
 
 Content is at most `--spacing-max` (1200 px) wide. The side gutter is
 `clamp(20px, 5vw, 64px)` (`--gutter` in code); a token cannot hold `clamp()`,
 so it is not in the front matter.
+
+- At 560 px or less, stack **Check link** below the URL field.
+- At 700 px or less, show the messaging cards in one column.
+- Below 1100 px, keep the report in one column.
 
 ## Motion
 
@@ -100,22 +104,62 @@ zero.
 - The CLI must stay usable without reading colour alone.
 - Inspection output carries no ads.
 
+## Do's and Don'ts
+
+- Do show the missing field or failed image beside its explanation.
+- Do label simulated cards and examples. Keep the CLI's text labels when color is off.
+- Don't use magenta for decoration or override a platform card's own colors.
+- Don't hide findings when a preview expires or show ads in a report.
+
 ## Versions
 
-| Version | Status | Doop frame |
-| --- | --- | --- |
-| v1 "Share proof": crop-mark mark, wordmark, palette, type | production | "Metaprev v1 · Mark, palette and type" (Brand page) |
-| Link preview 1200×630 | production | "Link preview · 1200×630" (Marketing page) |
-
-Sources: [mark.svg](site/public/mark.svg) (favicon) and
-[og.svg](site/public/og.svg), the editable source of `og.png`. Its text is
-outlined from the same font instances; regenerate the outlines to change copy.
+| Version | Surface | Status | Frames | Notes |
+| --- | --- | --- | --- | --- |
+| v1 Share proof | Website and guides | production | [Metaprev v1 · Mark, palette and type](BINARY.md#design-references) | [Public inspector](https://metaprev.forsvn.com) |
+| v1 Ink tile | Favicon | production | [Metaprev v1 · Mark, palette and type](BINARY.md#design-references) | [Site mark](site/public/mark.svg) |
+| v1 Share proof | Link previews | production | [Link preview · 1200×630](BINARY.md#design-references) | [PNG export](site/public/og.png) |
+| 0.6.0 | CLI output | production | Terminal text | [Published CLI](https://www.npmjs.com/package/@forsvn/metaprev/v/0.6.0) |
+| 0.6.0 | Local HTML report | production | [Report themes](app/src/render.ts) | [Release](https://github.com/forsvn-labs/metaprev/releases/tag/v0.6.0) |
+| 0.7.0 | Local HTML report | candidate | [Messaging layouts](app/src/messaging-render.ts) | [Source tag](https://github.com/forsvn-labs/metaprev/tree/v0.7.0) |
 
 ## Surface map
 
-| Surface | Version used | Use on |
+| Surface | Where in code | Canvas page |
 | --- | --- | --- |
-| Website and guides | v1 | |
-| Favicon | v1 site mark (ink tile) | |
-| Link previews (`og.png`) | v1 | |
-| CLI output | Terminal colours | |
+| Website and guides | [Styles](site/public/styles.css), [pages](site/server.ts), [report](site/views/home.ts) | [Brand](BINARY.md#design-references) |
+| Favicon | [Browser icon](site/lib/page.ts), [SVG](site/public/mark.svg) | [Brand](BINARY.md#design-references) |
+| Link previews | [Social tags](site/lib/page.ts), [editable SVG](site/public/og.svg) | [Marketing](BINARY.md#design-references) |
+| CLI output | [Terminal summary](app/bin/metaprev.ts) | In code |
+| Local HTML report | [Workspace](app/src/render.ts) | In code |
+
+## Taste and rationale
+
+### North star
+
+A share card is a print proof: check it before it goes to press.
+
+### References
+
+- **Print proofing**: crop marks, slugs and registration magenta, as drawn in
+  the site mark and the link preview (Doop Brand and Marketing pages).
+- **FORSVN house Day neutrals and type**: the paper, ink, Archivo and Geist Mono
+  base.
+
+### Voice
+
+Plain, factual English. The promise: "Catch a broken social card before you
+share the link."
+
+### Decisions
+
+| Date | Decision | Why | Source |
+| --- | --- | --- | --- |
+| 2026-10-24 | Website identity: share card as a print proof | The product reads as an inspection instrument | [Original brand guide](https://github.com/forsvn-labs/metaprev/blob/f680f2a/brand/BRAND.md) |
+| 2026-10-24 | Self-hosted Archivo and Geist Mono subsets | Inherited from the FORSVN design system | [Website source](https://github.com/forsvn-labs/metaprev/commit/f680f2a) |
+
+### Open questions
+
+- Should the [current surface map](#surface-map) also govern future uses?
+- Ads on guide pages only, after approval: which placements fit the proof look?
+- The Doop canvas renders Archivo as a fallback face, and the Doop font library
+  is full on the Free plan. Upgrade, or accept the fallback in Doop?

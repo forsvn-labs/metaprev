@@ -1,72 +1,139 @@
 # Anatomy
 
-A Bun TypeScript CLI published to npm as `@forsvn/metaprev`, plus a public web
-inspector on a Cloudflare Free Worker at [metaprev.forsvn.com](https://metaprev.forsvn.com).
-This repository is public. `app/` is a subtree, not a separate repository.
+The CLI and the [public inspector](https://metaprev.forsvn.com) use the same
+Open Graph and X checks. The CLI writes a local report. The Cloudflare Free
+Worker sends the report to the browser without saving the URL or report.
 
 ## Stack
 
-- CLI: TypeScript 5 on Bun 1, with a Node shim (`app/bin/metaprev.mjs`). One runtime dependency, `image-size` 2. Users need Bun on PATH.
-- Web: server-rendered HTML from `site/server.ts` on Bun 1.4.3+; Zod 4 and `ipaddr.js` 2 guard input and addresses.
-- Hosting: Cloudflare Workers Free and static assets, built with Vite 8, TypeScript 7, and the `cf` 1.0 beta CLI in `site/edge/`. No Containers, database, or paid bindings.
-- Container: the root `Dockerfile` pins `oven/bun:1.4.3-debian` for local or container users only. It is not deployed.
-- Content: guide records in `site/data/guides.json`, edited in a local Decap CMS 3. Browser checks use Playwright 1.
+| ID | Version | Job | Source |
+| --- | --- | --- | --- |
+| `runtime:bun` | >=1.0 | Run TypeScript and tests. The site needs 1.4.3 or later. | [CLI](app/package.json), [site](site/README.md) |
+| `manager:bun` | 1 | Install packages in each directory | [CLI](app/package.json), [site](site/package.json), [edge](site/edge/package.json) |
+| `runtime:node` | managed | Launch Bun from the npm entry point | [Shim](app/bin/metaprev.mjs) |
+| `manager:npm` | managed | Run the published CLI with npx and publish packages | [Install and release](app/README.md) |
+| `npm:typescript` | 5 \|\| 7 | Check the CLI and site with 5, edge with 7 | [CLI](app/package.json), [site](site/package.json), [edge](site/edge/package.json) |
+| `npm:@types/bun` | 1 | Type Bun APIs | [CLI](app/bun.lock), [site](site/bun.lock) |
+| `npm:image-size` | 2 | Decode image dimensions | [CLI](app/package.json), [site](site/package.json) |
+| `npm:oxlint` | 1.81.0 | Lint CLI code | [CLI](app/package.json) |
+| `npm:@oxlint/plugins` | 1.81.0 | Support [local rules](app/tools/oxlint/anti-slop/) | [CLI](app/package.json) |
+| `npm:ipaddr.js` | 1 \|\| 2 | The site uses 2 to classify IP addresses. `proxy-addr` uses 1. | [Site](site/package.json), [lock](site/bun.lock#L1487) |
+| `npm:zod` | 4 | Validate site data | [Site](site/package.json) |
+| `npm:decap-cms` | 3.17.3 | Edit guides locally | [Site](site/package.json) |
+| `npm:decap-server` | 3.12.0 | Save local edits through the file proxy | [Editor](site/scripts/cms.ts) |
+| `npm:playwright` | 1 | Run Chrome acceptance tests | [Site](site/package.json) |
+| `npm:sharp` | 0.35 | Convert the share artwork to PNG | [Export](site/scripts/og.ts) |
+| `npm:vite` | 8 | Build the static site and Worker | [Build](site/edge/vite.config.ts) |
+| `npm:@cloudflare/vite-plugin` | 2 beta | Connect Vite to Workers | [Edge lock](site/edge/bun.lock) |
+| `npm:cf` | 1.0.0-beta.21 | Generate types, build, and deploy | [Edge commands](site/edge/package.json) |
+| `image:oven/bun` | 1.4.3-debian | Run the optional local container | [Dockerfile](Dockerfile) |
+| `cli:bash` | managed | Run browser checks and the old mirror helper | [Checks](site/test/), [helper](scripts/publish-mirror.sh) |
+| `cli:agent-browser` | managed | Isolate browser tests by session | [Capacity test](site/test/capacity-browser.sh) |
+| `cli:grep` | managed | Match expected retry text | [Capacity test](site/test/capacity-browser.sh#L22) |
+| `cli:git` | managed | Review content changes and tag releases | [Editor guide](site/cms/README.md) |
+| `cli:publish-public-mirror.sh` | managed | Legacy helper outside this checkout. Do not use for releases. | [Wrapper](scripts/publish-mirror.sh) |
+| `cli:seo` | managed | List search properties after authorization | [Measurement](site/cms/README.md#measure-the-pilot) |
+| `service:cloudflare` | managed | Serve static assets, inspections, and temporary images | [Worker](site/edge/cloudflare.config.ts) |
+| `service:dns` | managed | Screen public host addresses through Cloudflare DNS | [Fetcher](site/edge/src/free-fetch.ts) |
+| `service:target` | managed | Serve the selected page and image | [CLI fetch](app/src/fetch.ts), [web fetch](site/edge/src/free-fetch.ts) |
+| `service:npm` | managed | Distribute the CLI | [Registry](https://www.npmjs.com/package/@forsvn/metaprev) |
+| `service:github` | managed | Host public code, releases, and Sponsors | [Repository](https://github.com/forsvn-labs/metaprev) |
+| `service:search-console` | managed | Measure search demand and indexing | [Measurement](site/cms/README.md#measure-the-pilot) |
+| `service:adsense` | managed | Review the site for ads. Ads are off. | [Handoff](PROGRESS.md) |
+| `service:drive` | managed | Keep private business records outside Git | [Measurement](site/cms/README.md#measure-the-pilot) |
+| `service:doop` | managed | Review the brand and link preview | [Design](DESIGN.md#surface-map) |
+
+Lock inventories: [CLI](app/bun.lock), [site](site/bun.lock), [edge](site/edge/bun.lock).
 
 ## Map
 
-- `app/src/`: fetch, parse, fallback resolution (`inputs.ts`), validation and issue codes, repairs, HTML workspace, messaging previews.
-- `app/test/`: CLI and pipeline regressions. `app/skills/metaprev/`: bundled agent skill.
-- `site/lib/`: public-URL policy, DNS-pinned fetch, shared inspection adapter (`inspect-core.ts`), page shell.
-- `site/edge/`: the Worker, its admission slots, cache deadlines, and tests.
-- `site/views/`, `site/data/`, `site/public/`: website pages, guide records, assets.
-- `site/test/`: security contract, HTTP and browser acceptance, capacity and self-host fixtures.
-- `docs/state-machines.md`: deployed lifecycle model, recovery limits, rollback.
+- [CLI entry](app/bin/metaprev.ts) — read options, fetch the page, print findings, and set the exit code. `app/` is part of this repository.
+- [Shared checks](app/src/) — parse tags, resolve [fallbacks](app/src/inputs.ts), [validate](app/src/validate.ts), and [suggest repairs](app/src/repair.ts).
+- [Local report](app/src/render.ts) — draw cards and crops. [CLI tests](app/test/) cover the pipeline. The [agent skill](app/skills/metaprev/SKILL.md) explains the findings.
+- [Local site](site/server.ts) — serve the [form and report](site/views/home.ts), [guides](site/data/guides.json), and [assets](site/public/). The local fetcher pins the public address.
+- [Worker](site/edge/src/index.ts) — handle inspection and image requests. [Admission](site/edge/src/admission.ts) limits work per instance. The [adapter](site/lib/inspect-core.ts) calls the shared checks.
+- [Site tests](site/test/) and [edge tests](site/edge/test/) — check network limits, recovery, and browser behavior.
 
 ## How it connects
 
 ```mermaid
 flowchart LR
-  User["Developer or agent"] --> CLI["CLI<br>app/bin/metaprev.ts"]
-  CLI --> CFetch["Fetch<br>app/src/fetch.ts"]
-  CFetch --> Page[("Target page and og:image")]
-  CLI --> Rules["Parse, inputs, validate<br>app/src/"]
-  CLI --> Report["Local HTML workspace and repairs<br>app/src/render.ts, repair.ts"]
-  Visitor["Web visitor"] --> Static["Static pages and guides<br>site/scripts/static.ts"]
-  Visitor --> Worker["Cloudflare Worker<br>site/edge/src/index.ts"]
-  Worker --> Policy["URL and DNS policy<br>site/lib/url-policy.ts"]
-  Policy --> WFetch["Bounded fetch<br>site/edge/src/free-fetch.ts"]
-  WFetch --> Page
-  Worker --> Core["Adapter<br>site/lib/inspect-core.ts"]
-  Core --> Rules
-  Worker --> Cache[("Edge cache<br>images, 5 min")]
+  User -->|Local or public URL| CLI
+  User -->|Public URL| Worker
+  Worker -->|Host name| DNS
+  DNS -->|Addresses| Worker
+  Worker -->|Screened request| Target
+  CLI -->|Page and image request| Target
+  Target -->|HTML and image facts| Checks
+  Checks -->|CLI findings| Local[Local HTML or JSON]
+  Checks -->|Web findings| Report[Browser report]
+  Worker -->|Raster image for up to five minutes| Cache
+  Cache -->|Image by opaque ID| Report
 ```
 
-The Worker stores no reports or submitted URLs. Image IDs are opaque and can expire early.
+```mermaid
+flowchart LR
+  Editor -->|Save locally| Decap
+  Decap -->|Guide records| JSON
+  JSON -->|Validate dates and status| Static[Static site builder]
+  Static -->|Pages and sitemap| Vite
+  Vite -->|Assets and Worker via cf| Cloudflare
+  Maintainer -->|Publish tagged package| npm
+  npm -->|Install CLI| Developer
+```
+
+| Caller | Destination | Data or action | Account |
+| --- | --- | --- | --- |
+| Browser | `service:cloudflare` | Submit URL and fetch preview by ID | none |
+| Worker | `service:dns` | Resolve host names before fetch | none |
+| CLI or web fetcher | `service:target` | Read HTML and image bytes | none |
+| `cf` | `service:cloudflare` | Upload public site and Worker | `web` |
+| npm CLI | `service:npm` | Publish the tagged package | `release` |
+| Maintainer | `service:github` | Create the release | `repo` |
+| Guide reader | `service:github` | Follow the optional Sponsors link | none |
+| `seo` | `service:search-console` | Read search data | `search` |
+
+The Worker uses native fetch after DNS checks. It cannot pin an address.
+Keep network isolation in place. Never add private bindings, origin-trust
+headers, or secrets. The free plan limits requests and CPU. Cache entries
+can expire early. Keep inspection responses `no-store` and `noindex`.
 
 ## Run
 
-- CLI dev: `cd app && bun install && bun run dev <url> --no-open`
-- CLI test: `bun run test`, `bun run lint`, `bun run typecheck` in `app/`.
-- Site dev: `cd site && bun install && bun run dev`, then open `http://127.0.0.1:4323`.
-- Site test: `bun run test`, `bun run typecheck`, `bun run test:http` in `site/` with the server running.
-- Ship web: in `site/edge/`, `bun run typecheck`, then `PUBLIC_INDEXING=on bun run build` and `PUBLIC_INDEXING=on bun run deploy`.
-- Ship CLI: tag `vX.Y.Z` and publish to npm. `scripts/publish-mirror.sh` is an old helper.
-- Read [site/test/acceptance.md](site/test/acceptance.md) before you change URL inspection or network policy, and [app/docs/messaging-surfaces.md](app/docs/messaging-surfaces.md) before you change messaging previews.
+Run `bun install` in each package directory before its commands.
+
+- **Start:** In `app/`, run `bun run dev https://example.com --no-open`. Look for the report path. Missing tags can cause exit `1`. In `site/`, run `bun run dev`. Open `http://127.0.0.1:4323` and check for **Check link**.
+- **Verify:** In `app/`, run `bun run test`, `bun run lint`, and `bun run typecheck`. In `site/`, run `bun run check:content`, `bun run test`, and `bun run typecheck`. With the server running, run `bun run test:http`. Expect the checks to exit `0`.
+- **Ship the site:** In `site/edge/`, run `bun run typecheck`, `PUBLIC_INDEXING=on bun run build`, then `PUBLIC_INDEXING=on bun run deploy`. Deployment rebuilds the assets. Keep date checks in the static build. Confirm the public pages allow indexing and run the [live HTTP checks](site/README.md#cloudflare-free-deployment).
+- **Ship the CLI:** Match the package and entry point versions. Tag `vX.Y.Z`. From the tagged `app/`, check `npm pack --dry-run`, then publish with `npm publish --access public`. Verify `npm view @forsvn/metaprev version` before creating the GitHub release.
+
+## Accounts
+
+These are role labels. Ask the project owner for access. Keep private
+locators and credentials outside this public repository.
+
+| Alias | Service ID | Environment | Owner and role | Access route | Credential name |
+| --- | --- | --- | --- | --- | --- |
+| `web` | `service:cloudflare` | Production | Site operator | Authorized Cloudflare CLI | OAuth |
+| `release` | `service:npm` | Public registry | Package publisher | npm login and second factor | npm session |
+| `repo` | `service:github` | Public repository | Release maintainer | Repository permissions | GitHub session |
+| `search` | `service:search-console` | Public site | Search analyst | `seo auth login` | Google OAuth |
+| `ads` | `service:adsense` | Site review | Publisher | AdSense console | Google session |
+| `originals` | `service:drive` | Private project | Project owner | Project key below | Google session |
+| `design` | `service:doop` | Design review | Design owner | Doop canvas selector | Doop session |
 
 ## Sources
 
-- Google Drive project `forsvn/metaprev`: empty since the 2026-12-02 cleanup; the key stays for new originals. Access: the owner's authorized account; resolve with `python3 drive_projects.py forsvn/metaprev` in the private tools repository.
-- Cloudflare: Worker `metaprev-free` on Workers Free, domain `metaprev.forsvn.com`. Access: the FORSVN account through Executor, or the owner's local Cloudflare CLI OAuth login. No paid upgrade is approved.
-- AdSense publisher account for the parent domain. Access: the owner's authorized account. Ads are off.
-- Designs: Doop canvas "Metaprev" (Executor app `doop-design`). Rules in [DESIGN.md](DESIGN.md) and [TASTE.md](TASTE.md).
-- npm: [@forsvn/metaprev](https://www.npmjs.com/package/@forsvn/metaprev).
-- [docs/progress-log.md](docs/progress-log.md): dated verification history.
+- [Originals and exports](BINARY.md#production-artwork) — use the Git files for production. See [design references](BINARY.md#design-references) for the canvas.
+- Use the neutral key `forsvn/metaprev` for private project records. The Drive inventory was empty at the 2026-12-02 cleanup.
+- Read the [acceptance contract](site/test/acceptance.md) before changing inspection, the [recovery model](docs/state-machines.md) before changing limits, and the [messaging contract](app/docs/messaging-surfaces.md) before changing previews.
+- [Verification history](docs/progress-log.md) — earlier checks and launch attempts.
 
-## Gotchas
+## Detection notes
 
-- Keep folder IDs, mounted paths, and credentials out of this public repository.
-- `cf deploy` rebuilds assets. Without `PUBLIC_INDEXING=on` on deploy, the live site becomes noindex.
-- Worker request guards are per isolate, not global. Workers Free CPU and request ceilings can stop inspections.
-- The Worker uses native fetch without DNS pinning; Workers network isolation is part of the safety boundary. Never add private-network bindings, origin-trust headers, or secrets to it.
-- Date checks must run at build time. A module-level date check failed Cloudflare's startup clock.
-- Inspection responses must stay `no-store` and `noindex`.
+| Source | Token | Mapped ID or non-tool | Reason |
+| --- | --- | --- | --- |
+| [Capacity](site/test/capacity-browser.sh#L4) | `session` | `cli:agent-browser` | `session id` is an agent-browser subcommand. |
+| [Inspection](site/test/inspection-browser.sh#L6) | `session` | `cli:agent-browser` | `session id` selects the test session. |
+| [Self-host](site/test/self-host-browser.sh#L6) | `session` | `cli:agent-browser` | `session id` selects the test session. |
+| [Support](site/test/support-browser.sh#L4) | `session` | `cli:agent-browser` | `session id` selects the test session. |
