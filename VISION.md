@@ -1,13 +1,15 @@
 # Vision
 
-metaprev helps developers, content authors, and coding agents catch broken
-share metadata before sharing a page.
+## Who we serve
 
-## Problem
+Developers, content authors, and coding agents.
 
-Broken share cards are invisible until a link is live. metaprev inspects the
-actual page and image, explains observed compatibility risks, and creates a
-local repair workspace.
+Broken share cards are invisible until a link is live.
+
+## The future we want
+
+metaprev inspects the actual page and image, explains observed compatibility
+risks, and creates a local repair workspace.
 
 The outcome that matters most: evidence-led fixes and consistent findings
 across CLI, JSON, HTML, and a public web inspector. The CLI keeps local
@@ -19,11 +21,15 @@ cards, crop evidence, themes, and copy-ready repairs. Visitors to the public
 website enter a public URL and receive observed Open Graph and X metadata,
 representative social cards, and factual findings.
 
-## Who it is for
+## Our mission
 
-- Developers, content authors, and coding agents.
+We help developers, content authors, and coding agents catch broken
+share metadata before sharing a page.
 
-## Principles
+## What we choose
+
+We choose evidence-led fixes over invented metadata or promises of exact
+third-party rendering.
 
 - Keep stable issue codes and exit behavior suitable for CI.
 - Treat page-controlled input as untrusted.
@@ -31,6 +37,6 @@ representative social cards, and factual findings.
 - The landing page and field-specific guides explain the tool in server-rendered HTML. Search and answer engines receive the same visible facts and source links.
 - The first website release has no advertising or tracking scripts. Advertising is a later revenue option after the public tool and hosting are established.
 
-## Never
+### Never
 
 - Exact third-party rendering or cache guarantees, generic SEO copy-length advice, invented metadata, or social-media management.
