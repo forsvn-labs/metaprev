@@ -22,6 +22,10 @@ The site operator must add the sitemap and inspection and API exclusions to
 the managed `robots.txt`. Check publisher crawler access and update the
 privacy disclosure. Choose [positions on guide pages](DESIGN.md#open-questions) that fit the print proof design.
 Keep inspection reports free of ads.
+Start from the October [guide-only ads branch](https://github.com/forsvn-labs/metaprev/tree/codex/ads-launch-20261026)
+(closed #11). It is untested and 36 commits behind `main`.
+The [bounded transfer and metadata check branch](https://github.com/forsvn-labs/metaprev/tree/codex/metaprev-quality-20261026)
+(closed #12) is a separate untested starting point.
 
 ### Backlog
 
