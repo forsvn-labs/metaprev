@@ -4,7 +4,7 @@ Per-product business operations + marketing home for **metaprev** (CLI to previe
 
 | Path | What |
 |---|---|
-| [`../DESIGN.md`](../DESIGN.md), [`../TASTE.md`](../TASTE.md) | Design records. Designs live on the Doop canvas "Metaprev". |
+| [`../DESIGN.md`](../.horsemen/DESIGN.md), [`../TASTE.md`](../.horsemen/DESIGN.md) | Design records. Designs live on the Doop canvas "Metaprev". |
 
 ## Wiring
 

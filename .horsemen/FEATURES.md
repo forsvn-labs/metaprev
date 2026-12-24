@@ -75,7 +75,7 @@ It reads up to 128 KiB of HTML head and 1 MiB per image.
 
 **Tip:** Fix `error` findings before `warn` and `info`. Compare the declared dimensions with the decoded file.
 
-**Limits:** The [checks](app/README.md#what-it-checks) cover required tags, image URL, type, size, crop, alt text, and `twitter:card`. The 5 MB size warning and 1200×630 crop target are separate from the web fetch limits.
+**Limits:** The [checks](../app/README.md#what-it-checks) cover required tags, image URL, type, size, crop, alt text, and `twitter:card`. The 5 MB size warning and 1200×630 crop target are separate from the web fetch limits.
 
 ### Stop a build on errors
 
@@ -136,7 +136,7 @@ It reads up to 128 KiB of HTML head and 1 MiB per image.
 
 1. In `site/`, run `bun install` and `bun run cms`. Open `http://127.0.0.1:4340/admin/`.
 2. Select **Login**, then **Metaprev content → Guides**. Edit a record and set **Status**.
-3. Select **Publish** to save locally. Follow the [review and publication steps](site/cms/README.md#review-and-publish).
+3. Select **Publish** to save locally. Follow the [review and publication steps](../site/cms/README.md#review-and-publish).
 
 **Result:** The editor updates `site/data/guides.json`. Only validated `published` records enter the next build.
 
@@ -148,13 +148,13 @@ It reads up to 128 KiB of HTML head and 1 MiB per image.
 
 ### Give an agent the inspection skill
 
-1. Install the [bundled skill](app/skills/metaprev/SKILL.md) in your project with the command below.
+1. Install the [bundled skill](../app/skills/metaprev/SKILL.md) in your project with the command below.
 2. Ask the agent to check your page and explain the evidence for each proposed fix.
 
 **Result:** The agent has instructions for the local CLI, issue codes, and fallback rules.
 
 **Example:** `npx skills add forsvn-labs/metaprev` starts the project installation.
 
-**Tip:** Use `-g` for a global installation. See the [installation guide](app/README.md#agent-skill).
+**Tip:** Use `-g` for a global installation. See the [installation guide](../app/README.md#agent-skill).
 
 **Limits:** The agent still needs Bun and access to the page. Review any suggested copy against the source.

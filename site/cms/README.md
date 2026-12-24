@@ -62,7 +62,7 @@ Restore the existing SEO CLI Google authorization with `seo auth login`, then
 use `seo sites --json` to find the correct Search Console property. Capture the
 baseline before judging changes. Keep private
 analytics and revenue records in the Drive project listed in
-[ANATOMY.md](../../ANATOMY.md#sources); do not commit them here.
+[ANATOMY.md](../../.horsemen/ANATOMY.md#sources); do not commit them here.
 
 Each week, compare indexed guides, search impressions and clicks, queries,
 completed inspections if measurable, and actual sponsorship receipts. No click

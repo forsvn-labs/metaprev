@@ -49,15 +49,15 @@ automation are not configured.
 
 ## Explore
 
-- [Use a feature](FEATURES.md) · [Read release notes](CHANGELOG.md)
-- [Our mission](VISION.md) · [Current work and blockers](PROGRESS.md)
-- [How it works](ANATOMY.md) · [Design rules](DESIGN.md) · [Original files](BINARY.md)
+- [Use a feature](.horsemen/FEATURES.md) · [Read release notes](CHANGELOG.md)
+- [Our mission](.horsemen/VISION.md) · [Current work and blockers](.horsemen/PROGRESS.md)
+- [How it works](.horsemen/ANATOMY.md) · [Design rules](.horsemen/DESIGN.md) · [Original files](.horsemen/BINARY.md)
 
 ## Contributing
 
 Report a problem in [Issues](https://github.com/forsvn-labs/metaprev/issues).
 Include a public example, the expected result, and the result you saw.
-For a change, run the [checks for that component](ANATOMY.md#run).
+For a change, run the [checks for that component](.horsemen/ANATOMY.md#run).
 Open a pull request with the results.
 
 ## License

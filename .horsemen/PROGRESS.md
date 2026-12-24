@@ -30,7 +30,7 @@ The [bounded transfer and metadata check branch](https://github.com/forsvn-labs/
 ### Backlog
 
 - Test clearer voluntary support text on guides when traffic data is available.
-- Consider remote CMS authorization and daily publication. See the [current manual steps](site/cms/README.md).
+- Consider remote CMS authorization and daily publication. See the [current manual steps](../site/cms/README.md).
 - Compare [messaging previews](FEATURES.md#compare-messaging-previews) with live clients.
 
 ## 2026-12-07
