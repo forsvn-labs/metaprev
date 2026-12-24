@@ -2,7 +2,7 @@
 
 Dated evidence and historical remainders for the paused project. These are
 recorded checks, not checks rerun during the 2026-11-01 migration.
-[PROGRESS.md](../PROGRESS.md) owns current state and gates.
+[PROGRESS.md](../.horsemen/PROGRESS.md) owns current state and gates.
 
 ## 2026-10-26
 
@@ -131,7 +131,7 @@ artwork as PNG, and verified the real pages. Advertising and tracking scripts ar
   The homepage has two explained numeric warnings: an explicitly illustrated
   crop calculation and port 3000 in a CLI example. Neither is a customer or
   performance claim. Dated evidence and receipts belong in the existing
-  personal Drive project listed in [ANATOMY.md](../ANATOMY.md#sources).
+  personal Drive project listed in [ANATOMY.md](../.horsemen/ANATOMY.md#sources).
 
 #### Release and next steps
 

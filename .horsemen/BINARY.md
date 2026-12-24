@@ -5,10 +5,10 @@ you plan to build. This inventory excludes private canvas locators.
 
 ## Production artwork
 
-- [Site mark](site/public/mark.svg) — edit the crop marks and ink tile for the browser icon.
-- [Share artwork](site/public/og.svg) — edit the 1200×630 card. Regenerate the letter outlines when the copy changes.
-- [Share image](site/public/og.png) — use this export in link previews. Run `bun scripts/og.ts` from `site/` to rebuild it from the SVG.
-- [Font subsets](site/public/fonts/) — use the bundled Archivo and Geist Mono files with their [license](site/public/fonts/OFL.txt).
+- [Site mark](../site/public/mark.svg) — edit the crop marks and ink tile for the browser icon.
+- [Share artwork](../site/public/og.svg) — edit the 1200×630 card. Regenerate the letter outlines when the copy changes.
+- [Share image](../site/public/og.png) — use this export in link previews. Run `bun scripts/og.ts` from `site/` to rebuild it from the SVG.
+- [Font subsets](../site/public/fonts/) — use the bundled Archivo and Geist Mono files with their [license](../site/public/fonts/OFL.txt).
 
 ## Design references
 
